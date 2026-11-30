@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10171c" />
+    <meta
+      name="description"
+      content="Live weather, hourly outlooks, and a seven-day forecast in one clear view."
+    />
+    <title>Overview · Skylight Weather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/api.js"></script>
+    <script defer src="js/app.js"></script>
+    <script defer src="js/dashboard.js"></script>
+  </head>
+  <body data-page="dashboard">
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="index.html" aria-label="Skylight Weather home"
+          ><span class="brand-mark"
+            ><i class="fa-solid fa-cloud-sun" aria-hidden="true"></i></span
+          ><span>skylight<span class="brand-light">weather</span></span></a
+        >
+        <p class="nav-caption">WORKSPACE</p>
+        <nav class="primary-nav">
+          <a class="nav-link" data-page="dashboard" href="index.html"
+            ><i class="fa-solid fa-grid-2" aria-hidden="true"></i
+            ><span>Overview</span></a
+          >
+          <a class="nav-link" data-page="forecast" href="forecast.html"
+            ><i class="fa-solid fa-chart-line" aria-hidden="true"></i
+            ><span>Forecast</span></a
+          >
+          <a class="nav-link" data-page="cities" href="cities.html"
+            ><i class="fa-solid fa-location-dot" aria-hidden="true"></i
+            ><span>Cities</span></a
+          >
+          <a class="nav-link" data-page="map" href="map.html"
+            ><i class="fa-regular fa-map" aria-hidden="true"></i
+            ><span>Weather map</span></a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <a class="nav-link" data-page="settings" href="settings.html"
+            ><i class="fa-solid fa-sliders" aria-hidden="true"></i
+            ><span>Settings</span></a
+          >
+          <div class="sidebar-note">
+            <span class="live-dot"></span
+            ><span
+              >Live conditions<br /><small>Powered by Open-Meteo</small></span
+            >
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">YOUR WEATHER, AT A GLANCE</p>
+            <h1>Overview</h1>
+          </div>
+          <form class="search-form" id="city-search-form" role="search">
+            <label class="sr-only" for="city-search">Search for a city</label
+            ><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
+            ><input
+              id="city-search"
+              type="search"
+              name="city"
+              placeholder="Search any city"
+              autocomplete="off"
+            /><button class="button button-accent" type="submit">Search</button>
+          </form>
+        </header>
+        <div
+          class="status-message"
+          id="dashboard-status"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+        <section class="hero-weather panel" aria-labelledby="weather-city">
+          <div class="hero-copy">
+            <div class="location-overline">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i
+              ><span id="weather-city">Loading…</span
+              ><span class="location-divider">·</span
+              ><span id="weather-country">…</span>
+            </div>
+            <p class="local-date" id="local-date">Local forecast</p>
+            <p class="weather-description" id="current-condition">
+              Loading conditions
+            </p>
+            <div class="temperature-display">
+              <span id="current-temperature">--°</span
+              ><span
+                class="temperature-unit"
+                id="temperature-unit"
+                aria-label="Celsius"
+                >C</span
+              >
+            </div>
+            <div class="feels-row">
+              Feels like <strong id="feels-like">--°</strong
+              ><span class="dot-separator">·</span> H / L
+              <strong id="today-high-low">-- / --</strong>
+            </div>
+          </div>
+          <div class="hero-art">
+            <span class="sun-halo"></span
+            ><i
+              class="fa-solid fa-cloud-sun"
+              id="current-icon"
+              aria-hidden="true"
+            ></i>
+            <div class="clock-chip">
+              <i class="fa-regular fa-clock" aria-hidden="true"></i
+              ><span id="local-clock">--:--</span><span>local time</span>
+            </div>
+          </div>
+          <button
+            class="location-button"
+            id="current-location"
+            type="button"
+            aria-label="Use my current location"
+            title="Use my current location"
+          >
+            <i class="fa-solid fa-crosshairs" aria-hidden="true"></i>
+          </button>
+        </section>
+
+        <section class="metrics-grid" aria-label="Current conditions">
+          <article class="metric-card panel">
+            <span class="metric-icon teal"
+              ><i class="fa-solid fa-droplet" aria-hidden="true"></i
+            ></span>
+            <div>
+              <p>Humidity</p>
+              <strong id="humidity-value">--</strong>
+            </div>
+            <span class="metric-footnote">relative humidity</span>
+          </article>
+          <article class="metric-card panel">
+            <span class="metric-icon amber"
+              ><i class="fa-solid fa-wind" aria-hidden="true"></i
+            ></span>
+            <div>
+              <p>Wind</p>
+              <strong id="wind-value">--</strong>
+            </div>
+            <span class="metric-footnote">10 m elevation</span>
+          </article>
+          <article class="metric-card panel">
+            <span class="metric-icon blue"
+              ><i class="fa-solid fa-cloud-rain" aria-hidden="true"></i
+            ></span>
+            <div>
+              <p>Precipitation</p>
+              <strong id="precipitation-value">--</strong>
+            </div>
+            <span class="metric-footnote">current amount</span>
+          </article>
+          <article class="metric-card panel">
+            <span class="metric-icon coral"
+              ><i class="fa-solid fa-temperature-half" aria-hidden="true"></i
+            ></span>
+            <div>
+              <p>Feels like</p>
+              <strong id="apparent-value">--</strong>
+            </div>
+            <span class="metric-footnote">apparent temperature</span>
+          </article>
+        </section>
+
+        <div class="content-grid">
+          <section
+            class="panel section-panel hourly-panel"
+            aria-labelledby="hourly-heading"
+          >
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">THE NEXT HOURS</p>
+                <h2 id="hourly-heading">Hourly forecast</h2>
+              </div>
+              <a class="text-link" href="forecast.html"
+                >Full forecast
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+              ></a>
+            </div>
+            <div class="hourly-list" id="hourly-list" aria-live="polite">
+              <div class="skeleton-line"></div>
+            </div>
+          </section>
+          <section
+            class="panel section-panel daily-panel"
+            aria-labelledby="daily-heading"
+          >
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">PLAN AHEAD</p>
+                <h2 id="daily-heading">Next five days</h2>
+              </div>
+              <a
+                class="icon-link"
+                href="forecast.html"
+                aria-label="View full forecast"
+                title="View full forecast"
+                ><i
+                  class="fa-solid fa-arrow-up-right-from-square"
+                  aria-hidden="true"
+                ></i
+              ></a>
+            </div>
+            <div class="daily-list" id="daily-preview" aria-live="polite">
+              <div class="skeleton-line"></div>
+            </div>
+          </section>
+        </div>
+        <footer class="page-footer">
+          <span
+            >Live weather for
+            <strong data-active-city data-city-only="true">Lagos</strong></span
+          ><span
+            >Weather data by
+            <a href="https://open-meteo.com/" target="_blank" rel="noreferrer"
+              >Open-Meteo</a
+            ></span
+          >
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
